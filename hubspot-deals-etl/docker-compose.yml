@@ -1,0 +1,50 @@
+version: '3.9'
+
+services:
+  app_dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5200:5200"
+    environment:
+      ENV: dev
+    depends_on:
+      - db
+
+  app_stage:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5201:5200"
+    environment:
+      ENV: stage
+    depends_on:
+      - db
+
+  app_prod:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5202:5200"
+    environment:
+      ENV: prod
+    depends_on:
+      - db
+
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: hubspot_dlt
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+volumes:
+  db_data:
+
