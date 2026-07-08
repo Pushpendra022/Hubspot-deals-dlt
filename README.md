@@ -212,13 +212,5 @@ When you push the branch, GitHub Actions will run the same tests automatically.
 5. Poll `/scans/results` until `status: completed` or check `./state/<tenant>/<scan_id>/scan_status.json`.
 6. Inspect the `hubspot_deals` table in Postgres to confirm records.
 
----
 
-If you'd like, I can:
-- run a live demo here (requires Docker and valid HubSpot token), or
-- switch checkpoint persistence to Postgres, or
-- add more comprehensive integration tests that spin up a test Postgres and
-	use a mocked HubSpot API.
-
-Thanks — let me know which of the optional follow-ups you'd like me to do.
 
